@@ -1,0 +1,39 @@
+# 1. cria pasta local
+mkdir lukand-links
+cd lukand-links
+
+# 2. inicializa git
+git init
+
+# 3. cria estrutura de pastas e arquivo
+mkdir -p oferta/ryzen5
+cat > oferta/ryzen5/index.html <<'HTML'
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Redirecionando para oferta segura da Amazon…</title>
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self' https://amzn.to; frame-ancestors 'none';">
+  <meta http-equiv="refresh" content="0; url=https://amzn.to/3JAFBBw">
+  <link rel="canonical" href="https://amzn.to/3JAFBBw">
+</head>
+<body style="background-color:#0d1117;color:#fff;font-family:Arial,Helvetica,sans-serif;text-align:center;padding-top:50px;">
+  <h2>⏳ Redirecionando para a página oficial da Amazon...</h2>
+  <p>Se não for redirecionado automaticamente, <a href="https://amzn.to/3JAFBBw" rel="noreferrer noopener" style="color:#00b7ff;">clique aqui</a>.</p>
+  <script>
+    try { window.location.replace('https://amzn.to/3JAFBBw'); } catch(e){}
+  </script>
+</body>
+</html>
+HTML
+
+# 4. commit
+git add .
+git commit -m "Adiciona redirect ryzen5 para amzn.to"
+
+# 5. cria repositório remoto no GitHub (pelo site) com nome lukand-links e depois conecta:
+git branch -M main
+git remote add origin https://github.com/SEU_USUARIO/lukand-links.git
+git push -u origin main
